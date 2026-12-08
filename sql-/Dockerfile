@@ -8,7 +8,7 @@ RUN printf '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0
 
 RUN mvn package dependency:copy-dependencies -DoutputDirectory=lib -DskipTests
 
-FROM gcr.io/distroless/java25-debian13:nonroot AS runtime
+FROM eclipse-temurin:25.0.5.1_2-jre-alpine-3.24 AS runtime
 
 WORKDIR /app
 
