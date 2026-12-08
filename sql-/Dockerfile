@@ -10,6 +10,8 @@ RUN mvn package dependency:copy-dependencies -DoutputDirectory=lib -DskipTests
 
 FROM eclipse-temurin:25.0.5.1_2-jre-alpine-3.24 AS runtime
 
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 
 COPY --from=build /app/target/classes ./classes
